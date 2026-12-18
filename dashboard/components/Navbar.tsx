@@ -8,8 +8,8 @@ import CommunityHubButton from './CommunityHubButton'
 
 function Logo() {
   return (
-    <Link href="/datasets">
-      <Image src="/newlogo2.png" alt="Logo" width={150} height={100} />
+    <Link href="/">
+      <Image src="/newlogo2.png" alt="Embedbase home" width={150} height={100} />
     </Link>
   )
 }

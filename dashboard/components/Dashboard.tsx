@@ -72,7 +72,7 @@ const navigation = [
 // We update the className property in the Link component to use the color value defined in the navigation array
 const DesktopSidebar = ({ current }) => {
   return (
-    <div className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-purple-700 lg:border-opacity-25 lg:pt-5 lg:pb-4">
+    <div className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-slate-200 bg-slate-50 lg:pt-5 lg:pb-4">
       <div className="flex justify-center">
         <Image
           height={100}
@@ -92,12 +92,12 @@ const DesktopSidebar = ({ current }) => {
                 key={item.name}
                 className={classNames(
                   item.path === current
-                    ? `text-purple-700 bg-purple-200`
-                    : `text-gray-700 `,
+                    ? `text-purple-800 bg-purple-100 shadow-sm`
+                    : `text-slate-600 hover:bg-white hover:text-purple-700 `,
                   // Using template literals to add the color value defined in the navigation array
                   `group flex cursor-pointer items-center rounded-md px-3 py-2  text-sm font-medium tracking-wide	`
                 )}
-                aria-current={item.current ? 'page' : undefined}
+                aria-current={item.path === current ? 'page' : undefined}
               >
                 <item.icon
                   className={classNames(
@@ -129,7 +129,7 @@ export default function Dashboard({ children }) {
 
   return (
     <>
-      <div className="min-h-full bg-white">
+      <div className="min-h-screen bg-slate-50">
         <DesktopSidebar current={current} />
         <Transition.Root show={sidebarOpen} as={Fragment}>
           <Dialog
@@ -146,7 +146,7 @@ export default function Dashboard({ children }) {
               leaveFrom="opacity-100"
               leaveTo="opacity-0"
             >
-              <div className="fixed inset-0 bg-opacity-75" />
+              <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" />
             </Transition.Child>
 
             <div className="fixed inset-0 z-40 flex">
@@ -196,7 +196,7 @@ export default function Dashboard({ children }) {
                                 : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
                               'group flex cursor-pointer items-center rounded-md px-2 py-2 text-base font-bold leading-5 '
                             )}
-                            aria-current={item.current ? 'page' : undefined}
+                            aria-current={item.path === current ? 'page' : undefined}
                           >
                             <item.icon
                               className={classNames(
@@ -235,7 +235,7 @@ export default function Dashboard({ children }) {
               <Bars3CenterLeftIcon className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
-          <main className="flex-1 bg-white px-4">
+          <main className="flex-1 min-h-screen bg-slate-50 px-4 sm:px-8 lg:px-10 pb-10">
             {/* Page title & actions */}
             {/* Pinned projects */}
             <div className="mt-6 flex w-full justify-between">
